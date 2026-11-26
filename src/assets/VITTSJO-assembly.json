@@ -1,0 +1,1109 @@
+{
+  "article": "802.133.09",
+  "model": "VITTSJÖ",
+  "file": "VITTSJO-AR.glb",
+  "coordinates": {
+    "space": "assembled glTF root local",
+    "units": "metres",
+    "up": "+Y",
+    "origin": "floor centre",
+    "dimensions_xyz_m": [
+      0.75,
+      0.45,
+      0.75
+    ],
+    "insert_axis_screws_and_feet": "node local +Y",
+    "anchor_axis": "node local +Y",
+    "adhesive_pad_motion": "toward seat along its local -Y"
+  },
+  "animation": {
+    "clip": "VITTSJÖ · 802.133.09",
+    "fps": 24,
+    "assembled_frame": 325,
+    "time_formula": "clip_time_seconds = Blender_frame / 24",
+    "initial_static_pose": "assembled"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "Совместить рамы с ободом",
+      "instruction": "Положить обод лицевой стороной вниз. Совместить вырезы двух перекладин и надеть ножки на четыре приваренных кронштейна.",
+      "frames": [
+        1,
+        47
+      ],
+      "seconds": [
+        0.041667,
+        1.958333
+      ],
+      "parts": [
+        "frame_a",
+        "frame_b",
+        "rim"
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Закрепить ножки на ободе",
+      "instruction": "Ввести короткие винты в боковые отверстия со стороны центра стола и завернуть в кронштейны.",
+      "frames": [
+        48,
+        102
+      ],
+      "seconds": [
+        2.0,
+        4.25
+      ],
+      "parts": [
+        "rim_screw_01",
+        "rim_screw_02",
+        "rim_screw_03",
+        "rim_screw_04"
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Ввернуть четыре опоры",
+      "instruction": "Совместить стержни регулируемых опор с резьбовыми гнёздами в торцах ножек.",
+      "frames": [
+        103,
+        153
+      ],
+      "seconds": [
+        4.291667,
+        6.375
+      ],
+      "parts": [
+        "foot_01",
+        "foot_02",
+        "foot_03",
+        "foot_04"
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Вставить нижнюю полку и закрепить",
+      "instruction": "Повернуть каркас на бок. Установить полку выбранной стороной вверх. Закрутить саморезы со стороны перекладин. На рисунке IKEA перед завинчиванием отмечены точки на ДСП. В модели они уже показаны глухими отверстиями.",
+      "frames": [
+        154,
+        237
+      ],
+      "seconds": [
+        6.416667,
+        9.875
+      ],
+      "parts": [
+        "shelf",
+        "shelf_screw_01",
+        "shelf_screw_02",
+        "shelf_screw_03",
+        "shelf_screw_04"
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Поставить стол на ножки и наклеить подкладки",
+      "instruction": "Установить стол вертикально и наклеить шесть подкладок на опорную полку обода.",
+      "frames": [
+        238,
+        293
+      ],
+      "seconds": [
+        9.916667,
+        12.208333
+      ],
+      "parts": [
+        "pad_01",
+        "pad_02",
+        "pad_03",
+        "pad_04",
+        "pad_05",
+        "pad_06"
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Уложить стекло",
+      "instruction": "Опустить стекло внутрь бортика до контакта с шестью подкладками.",
+      "frames": [
+        294,
+        325
+      ],
+      "seconds": [
+        12.25,
+        13.541667
+      ],
+      "parts": [
+        "glass"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "node": "foot_01",
+      "step": 3,
+      "position_m": [
+        0.364,
+        0.005,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "122158 / 143131",
+      "target": "seat_foot_01",
+      "target_owner": "frame_a",
+      "pitch_mm": 1,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "foot_02",
+      "step": 3,
+      "position_m": [
+        0,
+        0.005,
+        -0.364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "122158 / 143131",
+      "target": "seat_foot_02",
+      "target_owner": "frame_b",
+      "pitch_mm": 1,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "foot_03",
+      "step": 3,
+      "position_m": [
+        -0.364,
+        0.005,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "122158 / 143131",
+      "target": "seat_foot_03",
+      "target_owner": "frame_a",
+      "pitch_mm": 1,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "foot_04",
+      "step": 3,
+      "position_m": [
+        0,
+        0.005,
+        0.364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "122158 / 143131",
+      "target": "seat_foot_04",
+      "target_owner": "frame_b",
+      "pitch_mm": 1,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "frame_a",
+      "step": 1,
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "frame_b",
+      "step": 1,
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "glass",
+      "step": 6,
+      "position_m": [
+        0,
+        0.4474,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "target": "glass_center"
+    },
+    {
+      "node": "pad_01",
+      "step": 5,
+      "position_m": [
+        0.366,
+        0.443,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_01",
+      "target_owner": "rim"
+    },
+    {
+      "node": "pad_02",
+      "step": 5,
+      "position_m": [
+        0.183,
+        0.443,
+        -0.3169653
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_02",
+      "target_owner": "rim"
+    },
+    {
+      "node": "pad_03",
+      "step": 5,
+      "position_m": [
+        -0.183,
+        0.443,
+        -0.3169653
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_03",
+      "target_owner": "rim"
+    },
+    {
+      "node": "pad_04",
+      "step": 5,
+      "position_m": [
+        -0.366,
+        0.443,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_04",
+      "target_owner": "rim"
+    },
+    {
+      "node": "pad_05",
+      "step": 5,
+      "position_m": [
+        -0.183,
+        0.443,
+        0.3169653
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_05",
+      "target_owner": "rim"
+    },
+    {
+      "node": "pad_06",
+      "step": 5,
+      "position_m": [
+        0.183,
+        0.443,
+        0.3169653
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "107091 / 123741",
+      "target": "seat_pad_06",
+      "target_owner": "rim"
+    },
+    {
+      "node": "rim",
+      "step": 1,
+      "position_m": [
+        0,
+        0.443,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "rim_screw_01",
+      "step": 2,
+      "position_m": [
+        0.3556,
+        0.4266,
+        0
+      ],
+      "rotation_xyzw": [
+        0.5000000596046448,
+        0.5000000596046448,
+        -0.5,
+        0.4999999701976776
+      ],
+      "ikea_part": "116654 / 114676",
+      "target": "seat_rim_screw_01",
+      "target_owner": "frame_a",
+      "receiver": "bore_rim_screw_01",
+      "pitch_mm": 0.8,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "rim_screw_02",
+      "step": 2,
+      "position_m": [
+        0,
+        0.4266,
+        -0.3556
+      ],
+      "rotation_xyzw": [
+        0,
+        0.7071067094802856,
+        -0.7071068286895752,
+        5.960480109479249e-08
+      ],
+      "ikea_part": "116654 / 114676",
+      "target": "seat_rim_screw_02",
+      "target_owner": "frame_b",
+      "receiver": "bore_rim_screw_02",
+      "pitch_mm": 0.8,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "rim_screw_03",
+      "step": 2,
+      "position_m": [
+        -0.3556,
+        0.4266,
+        0
+      ],
+      "rotation_xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "ikea_part": "116654 / 114676",
+      "target": "seat_rim_screw_03",
+      "target_owner": "frame_a",
+      "receiver": "bore_rim_screw_03",
+      "pitch_mm": 0.8,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "rim_screw_04",
+      "step": 2,
+      "position_m": [
+        0,
+        0.4266,
+        0.3556
+      ],
+      "rotation_xyzw": [
+        0.70710688829422,
+        0,
+        0,
+        0.7071066498756409
+      ],
+      "ikea_part": "116654 / 114676",
+      "target": "seat_rim_screw_04",
+      "target_owner": "frame_b",
+      "receiver": "bore_rim_screw_04",
+      "pitch_mm": 0.8,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "shelf",
+      "step": 4,
+      "position_m": [
+        0,
+        0.126,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "shelf_screw_01",
+      "step": 4,
+      "position_m": [
+        0.327,
+        0.104,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "117494",
+      "target": "seat_shelf_screw_01",
+      "target_owner": "frame_a",
+      "receiver": "bore_shelf_screw_01",
+      "pitch_mm": 1.75,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "shelf_screw_02",
+      "step": 4,
+      "position_m": [
+        0,
+        0.104,
+        -0.327
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "117494",
+      "target": "seat_shelf_screw_02",
+      "target_owner": "frame_b",
+      "receiver": "bore_shelf_screw_02",
+      "pitch_mm": 1.75,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "shelf_screw_03",
+      "step": 4,
+      "position_m": [
+        -0.327,
+        0.104,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "117494",
+      "target": "seat_shelf_screw_03",
+      "target_owner": "frame_a",
+      "receiver": "bore_shelf_screw_03",
+      "pitch_mm": 1.75,
+      "drive_axis_gltf": "+Y"
+    },
+    {
+      "node": "shelf_screw_04",
+      "step": 4,
+      "position_m": [
+        0,
+        0.104,
+        0.327
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ikea_part": "117494",
+      "target": "seat_shelf_screw_04",
+      "target_owner": "frame_b",
+      "receiver": "bore_shelf_screw_04",
+      "pitch_mm": 1.75,
+      "drive_axis_gltf": "+Y"
+    }
+  ],
+  "targets": {
+    "mouth_1": {
+      "owner": "frame_a",
+      "role": "tube opening",
+      "owner_local_position_m": [
+        0.364,
+        0.4354,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "mouth_3": {
+      "owner": "frame_a",
+      "role": "tube opening",
+      "owner_local_position_m": [
+        -0.364,
+        0.4354,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_foot_01": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.364,
+        0.005,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_foot_03": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.364,
+        0.005,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_rim_screw_01": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.3556,
+        0.4266,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ]
+    },
+    "seat_rim_screw_03": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.3556,
+        0.4266,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "seat_shelf_screw_01": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.327,
+        0.104,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_shelf_screw_03": {
+      "owner": "frame_a",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.327,
+        0.104,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "mouth_2": {
+      "owner": "frame_b",
+      "role": "tube opening",
+      "owner_local_position_m": [
+        0,
+        0.4354,
+        -0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "mouth_4": {
+      "owner": "frame_b",
+      "role": "tube opening",
+      "owner_local_position_m": [
+        0,
+        0.4354,
+        0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_foot_02": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.005,
+        -0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_foot_04": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.005,
+        0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_rim_screw_02": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.4266,
+        -0.3556
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        0.7071066498756409,
+        -0.70710688829422,
+        1.0677013762006027e-07
+      ]
+    },
+    "seat_rim_screw_04": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.4266,
+        0.3556
+      ],
+      "owner_local_rotation_xyzw": [
+        0.70710688829422,
+        0,
+        0,
+        0.7071066498756409
+      ]
+    },
+    "seat_shelf_screw_02": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.104,
+        -0.327
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_shelf_screw_04": {
+      "owner": "frame_b",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0,
+        0.104,
+        0.327
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "bore_rim_screw_01": {
+      "owner": "rim",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0.35895,
+        -0.0164,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ]
+    },
+    "bore_rim_screw_02": {
+      "owner": "rim",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0,
+        -0.0164,
+        -0.35895
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        0.7071066498756409,
+        -0.70710688829422,
+        1.0677013762006027e-07
+      ]
+    },
+    "bore_rim_screw_03": {
+      "owner": "rim",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        -0.35895,
+        -0.0164,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "bore_rim_screw_04": {
+      "owner": "rim",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0,
+        -0.0164,
+        0.35895
+      ],
+      "owner_local_rotation_xyzw": [
+        0.70710688829422,
+        0,
+        0,
+        0.7071066498756409
+      ]
+    },
+    "glass_center": {
+      "owner": "rim",
+      "role": "glass underside",
+      "owner_local_position_m": [
+        0,
+        0.0021,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_01": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.366,
+        0,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_02": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.183,
+        0,
+        -0.3169653
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_03": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.183,
+        0,
+        -0.3169653
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_04": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.366,
+        0,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_05": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        -0.183,
+        0,
+        0.3169653
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "seat_pad_06": {
+      "owner": "rim",
+      "role": "installation seat",
+      "owner_local_position_m": [
+        0.183,
+        0,
+        0.3169653
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "tab_1": {
+      "owner": "rim",
+      "role": "leg receiver",
+      "owner_local_position_m": [
+        0.364,
+        -0.0076,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        1,
+        0,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "tab_2": {
+      "owner": "rim",
+      "role": "leg receiver",
+      "owner_local_position_m": [
+        0,
+        -0.0076,
+        -0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        1,
+        0,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "tab_3": {
+      "owner": "rim",
+      "role": "leg receiver",
+      "owner_local_position_m": [
+        -0.364,
+        -0.0076,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        1,
+        0,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "tab_4": {
+      "owner": "rim",
+      "role": "leg receiver",
+      "owner_local_position_m": [
+        0,
+        -0.0076,
+        0.364
+      ],
+      "owner_local_rotation_xyzw": [
+        1,
+        0,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "bore_shelf_screw_01": {
+      "owner": "shelf",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0.327,
+        -0.006,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "bore_shelf_screw_02": {
+      "owner": "shelf",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0,
+        -0.006,
+        -0.327
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "bore_shelf_screw_03": {
+      "owner": "shelf",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        -0.327,
+        -0.006,
+        0
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    },
+    "bore_shelf_screw_04": {
+      "owner": "shelf",
+      "role": "receiving bore",
+      "owner_local_position_m": [
+        0,
+        -0.006,
+        0.327
+      ],
+      "owner_local_rotation_xyzw": [
+        0,
+        1,
+        0,
+        7.549790126404332e-08
+      ]
+    }
+  },
+  "evidence": {
+    "product": "https://www.ikea.com/fi/en/p/vittsjoe-coffee-table-black-brown-glass-80213309/",
+    "manual": "https://www.ikea.com/gb/en/assembly_instructions/vittsjoe-coffee-table-black-brown-glass__AA-517325-10-2.pdf",
+    "manual_revision": "AA-517325-10",
+    "verified_from_IKEA": "Артикул, габариты, основные материалы, типы, количество и назначение крепежа, взаимное расположение деталей и порядок операций.",
+    "reconstructed": "Профили и толщины, точные координаты центров, диаметры и шаг резьбы, размеры посадок и зазоры восстановлены по рисункам и референсам. Геометрия внутренних резьбовых вставок, траектории и длительности иллюстративны. Нижняя полка показана чёрно-коричневой стороной вверх."
+  }
+}

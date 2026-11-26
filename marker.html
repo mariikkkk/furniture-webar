@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Сборка табурета по метке</title>
+  <title>Сборка стола VITTSJÖ по метке</title>
   <style>
     body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #111; }
     #camera-viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: #111; }
@@ -32,7 +32,7 @@
   </div>
   <header class="top">
     <p id="status" role="status">Положите квадратную метку на поверхность и наведите на неё камеру.</p>
-    <button id="start" type="button">Открыть камеру</button>
+    <button id="start" type="button" disabled>Открыть камеру</button>
     <details id="camera-details" hidden>
       <summary>Камера</summary>
       <label id="camera-choice" hidden>Выбрать <select id="camera-device"></select></label>
@@ -50,12 +50,13 @@
         <p id="hardware" hidden>
           <strong id="hardware-code"></strong>
           <span id="hardware-text"></span>
+          <span class="guide-key"><i></i> Деталь <i></i> Посадка</span>
         </p>
       </div>
       <div class="controls">
-        <button id="back" type="button">Назад</button>
-        <button id="replay" type="button">Повторить</button>
-        <button id="next" type="button">Далее</button>
+        <button id="back" type="button" disabled>Назад</button>
+        <button id="replay" type="button" disabled>Повторить</button>
+        <button id="next" type="button" disabled>Далее</button>
       </div>
     </div>
   </section>

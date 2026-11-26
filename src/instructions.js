@@ -1,4 +1,5 @@
-import { steps } from './steps.js'
+import './guide-key.css'
+import { fps, overviewFrame, steps } from './steps.js'
 
 export function setupInstructions(assembly) {
   const element = id => document.getElementById(id)
@@ -18,38 +19,39 @@ export function setupInstructions(assembly) {
       element('hardware-code').textContent = hardware.code
       element('hardware-text').textContent = hardware.text
     }
-
     back.disabled = animating || step === 0
     replay.disabled = animating || step === 0
     next.disabled = animating || step === steps.length - 1
   }
 
-  function goToStep(from, to) {
+  function go(to) {
+    const previous = step
     step = to
+    if (!step) {
+      assembly.showFrame(overviewFrame, 0)
+      updateInstruction()
+      return
+    }
+    const [first, last] = steps[step].frames
+    const backward = previous > step
+    const from = backward ? steps[previous].frames[1] : first
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.abs(last - from) / fps * 1000
     animating = true
     updateInstruction()
-
     const start = performance.now()
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400
-
     function draw(now) {
       const progress = duration ? Math.min(1, (now - start) / duration) : 1
-      assembly.showStep(from + (to - from) * progress, step)
-
-      if (progress < 1) {
-        requestAnimationFrame(draw)
-      } else {
+      assembly.showFrame(from + (last - from) * progress, step)
+      if (progress < 1) requestAnimationFrame(draw)
+      else {
         animating = false
         updateInstruction()
       }
     }
-
-    assembly.showStep(from, step)
-    requestAnimationFrame(draw)
+    draw(start)
   }
-
-  back.addEventListener('click', () => goToStep(step, step - 1))
-  next.addEventListener('click', () => goToStep(step, step + 1))
-  replay.addEventListener('click', () => goToStep(step - 1, step))
+  back.addEventListener('click', () => go(step - 1))
+  next.addEventListener('click', () => go(step + 1))
+  replay.addEventListener('click', () => go(step))
   updateInstruction()
 }

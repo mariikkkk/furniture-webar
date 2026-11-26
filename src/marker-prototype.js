@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { AR } from 'js-aruco2'
 import { POS } from 'js-aruco2/src/posit1.js'
-import { createAssembly, lightScene } from './assembly.js'
+import { loadAssembly, lightScene } from './assembly.js'
 import { setupInstructions } from './instructions.js'
 
 const container = document.getElementById('camera')
@@ -16,7 +16,10 @@ const markerSize = document.getElementById('marker-size')
 const markerId = 42
 const searchMessage = 'Наведите камеру на квадратную метку целиком.'
 const foundMessage = 'Метка найдена. Держите все четыре угла в кадре.'
-const assembly = createAssembly()
+const assembly = await loadAssembly(status)
+status.hidden = false
+status.textContent = searchMessage
+start.disabled = false
 setupInstructions(assembly)
 
 function openCamera(deviceId) {

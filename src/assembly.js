@@ -1,111 +1,105 @@
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import modelUrl from './assets/VITTSJO-AR.glb?url'
+import { fps, overviewFrame, steps } from './steps.js'
 
-const legs = [
-  [-0.22, -0.22],
-  [0.22, -0.22],
-  [-0.22, 0.22],
-  [0.22, 0.22]
-]
+const orange = new THREE.Color(0xffa332)
+const seatMaterial = new THREE.MeshBasicMaterial({
+  color: 0x00ecff, side: THREE.DoubleSide, depthTest: false, depthWrite: false
+})
+const halo = new THREE.RingGeometry(0.010, 0.014, 32).rotateX(-Math.PI / 2)
 
-const wood = new THREE.MeshStandardMaterial({ color: 0xc9975f, roughness: 0.73 })
-const edge = new THREE.MeshStandardMaterial({ color: 0xa77748, roughness: 0.76 })
-const steel = new THREE.MeshStandardMaterial({ color: 0x53584f, metalness: 0.45, roughness: 0.42 })
-const slot = new THREE.MeshStandardMaterial({ color: 0x292a24 })
-const orange = new THREE.MeshStandardMaterial({ color: 0xfba643, emissive: 0x8b4200 })
-const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xd56418, side: THREE.DoubleSide })
-
-function mesh(geometry, material, x = 0, y = 0, z = 0) {
-  const object = new THREE.Mesh(geometry, material)
-  object.position.set(x, y, z)
-  object.castShadow = true
-  object.receiveShadow = true
-  return object
-}
-
-function makeLeg() {
-  const leg = new THREE.Group()
-  leg.add(
-    mesh(new THREE.CylinderGeometry(0.022, 0.032, 0.39, 12), wood),
-    mesh(new THREE.BoxGeometry(0.138, 0.012, 0.075), edge, 0, -0.189),
-    mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.001, 12), slot, -0.052, -0.182),
-    mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.001, 12), slot, 0.052, -0.182)
-  )
-  return leg
-}
-
-function makeScrew() {
-  const screw = new THREE.Group()
-  screw.add(
-    mesh(new THREE.CylinderGeometry(0.005, 0.003, 0.025, 12), steel, 0, -0.016),
-    mesh(new THREE.CylinderGeometry(0.012, 0.008, 0.007, 16), steel),
-    mesh(new THREE.BoxGeometry(0.014, 0.001, 0.003), slot, 0, 0.004)
-  )
-  return screw
-}
-
-function progress(value) {
-  const t = THREE.MathUtils.clamp(value, 0, 1)
-  return t * t * (3 - 2 * t)
-}
-
-export function createAssembly() {
-  const root = new THREE.Group()
-  const turn = new THREE.Group()
-  const parts = new THREE.Group()
-  root.add(turn)
-  turn.add(parts)
-  parts.position.y = -0.222
-
-  const seat = mesh(new THREE.BoxGeometry(0.61, 0.046, 0.61), wood, 0, 0.026)
-  const underside = mesh(new THREE.BoxGeometry(0.59, 0.003, 0.59), edge, 0, 0.05)
-  parts.add(seat, underside)
-
-  const legModels = legs.map(() => makeLeg())
-  parts.add(...legModels)
-
-  const screws = legs.flatMap(([x, z]) => [-0.052, 0.052].map(offset => {
-    const model = makeScrew()
-    const ring = mesh(new THREE.RingGeometry(0.016, 0.021, 28), ringMaterial, x + offset, 0.067, z)
-    ring.rotation.x = -Math.PI / 2
-    parts.add(model, ring)
-    return { model, ring, x: x + offset, z }
-  }))
-
-  function showStep(timeline, activeStep) {
-    legModels.forEach((leg, index) => {
-      const [x, z] = legs[index]
-      const amount = progress((timeline - index * 0.11) / 0.67)
-      leg.position.set(
-        THREE.MathUtils.lerp(Math.sign(x) * 0.58, x, amount),
-        THREE.MathUtils.lerp(0.072, 0.248, amount) + Math.sin(Math.PI * amount) * 0.19,
-        z
-      )
-      leg.rotation.z = (1 - amount) * Math.PI / 2
-    })
-
-    screws.forEach(({ model, ring, x, z }, index) => {
-      const movement = (timeline - 1 - Math.floor(index / 2) * 0.13) / 0.61
-      const approach = progress(movement / 0.72)
-      const insert = progress((movement - 0.72) / 0.28)
-      model.position.set(
-        THREE.MathUtils.lerp((index - 3.5) * 0.062, x, approach),
-        THREE.MathUtils.lerp(0.037, 0.145, approach) + Math.sin(Math.PI * approach) * 0.15 - insert * 0.078,
-        THREE.MathUtils.lerp(0.47, z, approach)
-      )
-      model.rotation.y = -insert * Math.PI * 6
-      model.children[1].material = activeStep === 2 ? orange : steel
-      ring.visible = activeStep === 2
-    })
-
-    const flip = progress(timeline - 2)
-    turn.position.y = 0.222 + Math.sin(Math.PI * flip) * 0.16
-    turn.rotation.x = Math.PI * flip
+function attachGuides(scene) {
+  const guides = new Map()
+  function guide(name, step) {
+    const anchor = scene.getObjectByName(name)
+    const ring = new THREE.Mesh(halo, seatMaterial)
+    ring.renderOrder = 10
+    ring.visible = false
+    anchor.add(ring)
+    guides.set(ring, step)
   }
-
-  showStep(0, 0)
-  return { root, showStep }
+  for (let i = 1; i <= 4; i++) {
+    guide('tab_' + i, 1)
+    guide('mouth_' + i, 1)
+  }
+  for (let step = 2; step <= 5; step++) {
+    for (const id of steps[step].parts) {
+      const { target, receiver } = scene.getObjectByName(id).userData
+      if (target) guide(target, step)
+      if (receiver) guide(receiver, step)
+    }
+  }
+  for (const pad of steps[5].parts) guide(pad, 6)
+  return guides
 }
 
+export function prepareAssembly({ scene, animations }) {
+  const mixer = new THREE.AnimationMixer(scene)
+  const action = mixer.clipAction(animations[0])
+  action.setLoop(THREE.LoopOnce, 1)
+  action.clampWhenFinished = true
+  action.play()
+  const meshes = []
+  const activeMaterials = new Map()
+  for (const [index, step] of steps.entries()) {
+    for (const id of step.parts) {
+      const part = scene.getObjectByName(id)
+      part.traverse(mesh => {
+        if (!mesh.isMesh) return
+        const original = mesh.material
+        if (original.transmission > 0) {
+          // Video is behind the transparent canvas, outside the transmission buffer.
+          original.transmission = 0
+          original.transparent = true
+          original.opacity = id === 'glass' ? 0.17 : 0.52
+          original.depthWrite = false
+        }
+        mesh.castShadow = !original.transparent
+        mesh.receiveShadow = !original.transparent
+        if (!activeMaterials.has(original)) {
+          const lit = original.clone()
+          lit.color.lerp(orange, 0.8)
+          lit.emissive.copy(orange)
+          lit.emissiveIntensity = original.transparent ? 0.38 : 0.55
+          if (original.transparent) lit.opacity = Math.max(original.opacity, 0.32)
+          activeMaterials.set(original, lit)
+        }
+        meshes.push({ mesh, original, lit: activeMaterials.get(original), index })
+      })
+    }
+  }
+  const guides = attachGuides(scene)
+  let highlighted
+  function showFrame(frame, step) {
+    // Local action time supports seeking backward, including after reaching the last frame.
+    action.paused = false
+    action.time = Math.min(frame / fps, action.getClip().duration)
+    mixer.update(0)
+    if (step === highlighted) return
+    highlighted = step
+    for (const item of meshes) item.mesh.material = item.index === step ? item.lit : item.original
+    for (const [ring, index] of guides) ring.visible = index === step
+  }
+  showFrame(overviewFrame, 0)
+  const root = new THREE.Group()
+  root.add(scene)
+  return { root, showFrame }
+}
+
+export async function loadAssembly(status) {
+  status.hidden = false
+  status.textContent = 'Загружаем модель VITTSJÖ…'
+  try {
+    const assembly = prepareAssembly(await new GLTFLoader().loadAsync(modelUrl))
+    status.textContent = ''
+    status.hidden = true
+    return assembly
+  } catch (error) {
+    status.textContent = 'Не удалось загрузить модель VITTSJÖ. Обновите страницу, чтобы попробовать снова.'
+    throw error
+  }
+}
 export function lightScene(scene) {
   scene.add(new THREE.HemisphereLight(0xfff5de, 0x7d836e, 2.5))
   const sun = new THREE.DirectionalLight(0xfff5e5, 2.7)

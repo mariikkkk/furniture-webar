@@ -1,10 +1,9 @@
-import { createAssembly } from './assembly.js'
+import { loadAssembly } from './assembly.js'
 import { createPreview } from './preview.js'
 import { startWebXr } from './webxr.js'
 import { setupInstructions } from './instructions.js'
 import './style.css'
 
-const assembly = createAssembly()
 const element = id => document.getElementById(id)
 const previewCanvas = element('preview')
 const arToggle = element('ar-toggle')
@@ -16,6 +15,7 @@ const instructions = element('instructions')
 const debugAr = new URLSearchParams(window.location.search).get('debug') === 'ar'
 const arDebug = element('ar-debug')
 showDebug('Диагностика AR включена.')
+const assembly = await loadAssembly(sceneHelp)
 const preview = createPreview(previewCanvas, assembly.root, element('panel'))
 
 let ar
