@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import modelUrl from './assets/VITTSJO-AR.glb?url'
-import { fps, overviewFrame, steps } from './steps.js'
+import { fps, floorFrame, steps } from './steps.js'
 
 const orange = new THREE.Color(0xffa332)
 const seatMaterial = new THREE.MeshBasicMaterial({
@@ -52,7 +52,14 @@ export function prepareAssembly({ scene, animations }) {
           // Video is behind the transparent canvas, outside the transmission buffer.
           original.transmission = 0
           original.transparent = true
-          original.opacity = id === 'glass' ? 0.17 : 0.52
+          if (id === 'glass') {
+            const polishedEdge = original.name.includes('Polished glass edge')
+            original.color.setHex(polishedEdge ? 0x396664 : 0xa1c8c6)
+            original.opacity = polishedEdge ? 0.76 : 0.28
+          } else {
+            original.color.setHex(0x9caeac)
+            original.opacity = 0.55
+          }
           original.depthWrite = false
         }
         mesh.castShadow = !original.transparent
@@ -81,7 +88,7 @@ export function prepareAssembly({ scene, animations }) {
     for (const item of meshes) item.mesh.material = item.index === step ? item.lit : item.original
     for (const [ring, index] of guides) ring.visible = index === step
   }
-  showFrame(overviewFrame, 0)
+  showFrame(floorFrame, 0)
   const root = new THREE.Group()
   root.add(scene)
   return { root, showFrame }

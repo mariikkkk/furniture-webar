@@ -1,5 +1,5 @@
 import './guide-key.css'
-import { fps, overviewFrame, steps } from './steps.js'
+import { fps, floorFrame, steps } from './steps.js'
 
 export function setupInstructions(assembly) {
   const element = id => document.getElementById(id)
@@ -28,7 +28,7 @@ export function setupInstructions(assembly) {
     const previous = step
     step = to
     if (!step) {
-      assembly.showFrame(overviewFrame, 0)
+      assembly.showFrame(floorFrame, 0)
       updateInstruction()
       return
     }

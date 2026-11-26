@@ -21,9 +21,9 @@ export function createPreview(canvas, root, panel) {
   scene.add(floor)
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 30)
-  camera.position.set(0.72, 0.90, 1.12)
+  camera.position.set(0.32, 2.55, 1.65)
   const orbit = new OrbitControls(camera, canvas)
-  orbit.target.set(0, 0.22, 0)
+  orbit.target.set(0, 0, 0)
   orbit.minDistance = 0.25
   orbit.maxDistance = 5
   orbit.maxPolarAngle = Math.PI / 2 - 0.08

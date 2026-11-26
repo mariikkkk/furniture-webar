@@ -10,9 +10,9 @@ const captions = [
 ]
 
 export const fps = manifest.animation.fps
-export const overviewFrame = manifest.animation.assembled_frame
+export const floorFrame = manifest.animation.floor_frame
 export const steps = [
-  { title: 'Журнальный стол IKEA VITTSJÖ', text: 'Ø 75 см · высота 45 см. Нажмите «Далее», чтобы начать сборку.', parts: [] },
+  { title: 'Журнальный стол IKEA VITTSJÖ', text: 'Все 23 детали разложены на полу. Нажмите «Далее», чтобы начать сборку с обода и двух рам.', parts: [] },
   ...manifest.steps.map(({ title, instruction, frames, parts }, i) => ({
     title, text: instruction, frames, parts,
     hardware: { code: captions[i][0], text: captions[i][1] }
