@@ -8,6 +8,7 @@
     body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #111; }
     #camera-viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: #111; }
     #camera { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+    #camera canvas { touch-action: none; }
     #camera video, #camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .top { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); display: flex; align-items: start; gap: 8px; }
     #status { background: white; padding: 6px 8px; font-size: 14px; }
@@ -46,6 +47,7 @@
         <details id="step-details">
           <summary><span id="step-number"></span> · <strong id="step-title"></strong></summary>
           <p id="step-text"></p>
+          <p>Проведите пальцем влево или вправо по изображению с камеры, чтобы повернуть модель.</p>
         </details>
         <p id="hardware" hidden>
           <strong id="hardware-code"></strong>

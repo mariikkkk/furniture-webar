@@ -48,6 +48,7 @@ function closeAr(message) {
     ar = undefined
     previewCanvas.hidden = false
     preview.resume()
+    arMode.textContent = 'AR: WebXR'
     placeButton.hidden = true
     placeButton.disabled = true
     repositionButton.hidden = true
@@ -108,6 +109,7 @@ function toggleAr() {
 arToggle.addEventListener('click', toggleAr)
 placeButton.addEventListener('click', () => {
   if (!ar?.place()) return
+  arMode.textContent = 'Поворот модели — пальцем влево или вправо.'
   placeButton.hidden = true
   repositionButton.hidden = false
   instructions.hidden = false
@@ -115,6 +117,7 @@ placeButton.addEventListener('click', () => {
 })
 repositionButton.addEventListener('click', () => {
   ar.reposition()
+  arMode.textContent = 'AR: WebXR'
   repositionButton.hidden = true
   placeButton.hidden = false
   placeButton.disabled = true

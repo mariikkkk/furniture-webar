@@ -33,6 +33,13 @@ canvas {
   pointer-events: none;
 }
 
+#ar-rotation {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+
 .top, .panel {
   position: absolute;
   inset-inline: 0;

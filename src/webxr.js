@@ -1,13 +1,16 @@
 import * as THREE from 'three'
+import { enableDragRotation } from './ar-rotation.js'
 import { lightScene } from './assembly.js'
 
-export function startWebXr(overlay, root, onPlacement, onExit, onStatus, onTracking) {
+export function startWebXr(overlay, model, onPlacement, onExit, onStatus, onTracking) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
   renderer.xr.enabled = true
   renderer.xr.setReferenceSpaceType('local')
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera()
+  const root = new THREE.Group()
+  root.add(model)
   const viewPosition = new THREE.Vector3()
   const pointInFront = new THREE.Vector3()
   const surfaceNormal = new THREE.Vector3()
@@ -32,7 +35,16 @@ export function startWebXr(overlay, root, onPlacement, onExit, onStatus, onTrack
   let canPlaceInFront = false
   let anchor
 
+  const surface = overlay.querySelector('#ar-rotation')
+  const removeDrag = enableDragRotation(surface, model, () => !stopped && placement && root.visible)
+
+  function removeRotationControl() {
+    removeDrag()
+    surface.hidden = true
+  }
+
   function dispose() {
+    if (!stopped) removeRotationControl()
     anchor?.delete()
     renderer.setAnimationLoop(null)
     renderer.dispose()
@@ -43,6 +55,7 @@ export function startWebXr(overlay, root, onPlacement, onExit, onStatus, onTrack
   function stop() {
     if (stopped) return
     stopped = true
+    removeRotationControl()
     if (session) session.end().catch(dispose)
   }
 
@@ -178,12 +191,14 @@ export function startWebXr(overlay, root, onPlacement, onExit, onStatus, onTrack
     root.position.copy(reticle.visible ? reticle.position : pointInFront)
     root.rotation.y = Math.atan2(viewPosition.x - root.position.x, viewPosition.z - root.position.z)
     root.visible = true
+    surface.hidden = false
     placement = { needsAnchor: true, lastFrame: -Infinity, recoverAt: 0, jumped: false }
     reticle.visible = false
     return true
   }
 
   function reposition() {
+    surface.hidden = true
     placement = undefined
     anchor?.delete()
     anchor = undefined

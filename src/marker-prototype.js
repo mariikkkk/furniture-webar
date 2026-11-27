@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { enableDragRotation } from './ar-rotation.js'
 import { AR } from 'js-aruco2'
 import { POS } from 'js-aruco2/src/posit1.js'
 import { loadAssembly, lightScene } from './assembly.js'
@@ -198,6 +199,8 @@ start.addEventListener('click', async () => {
       cameraDevice.value = cameras.some(device => device.deviceId === currentDevice) ? currentDevice : ''
       cameraChoice.hidden = false
     }
+
+    enableDragRotation(renderer.domElement, assembly.root, () => anchor.visible)
 
     cameraDevice.addEventListener('change', async () => {
       cameraDevice.disabled = true
