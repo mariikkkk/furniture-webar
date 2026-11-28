@@ -21,6 +21,8 @@
     #step-details summary { cursor: pointer; padding-bottom: 6px; }
     #step-title { font-size: 16px; }
     .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .miniature { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; }
+    .miniature input { min-height: 0; margin: 0; }
     p { margin: 0 0 8px; }
     button, select, input { font: inherit; min-height: 44px; }
     select { max-width: 100%; }
@@ -59,6 +61,7 @@
         <button id="back" type="button" disabled>Назад</button>
         <button id="replay" type="button" disabled>Повторить</button>
         <button id="next" type="button" disabled>Далее</button>
+        <label class="miniature"><input id="miniature" type="checkbox">Миниатюра 1:5</label>
       </div>
     </div>
   </section>

@@ -23,6 +23,13 @@ status.textContent = searchMessage
 start.disabled = false
 setupInstructions(assembly)
 
+const miniature = document.getElementById('miniature')
+function updateModelScale() {
+  assembly.root.scale.setScalar(miniature.checked ? 0.2 : 1)
+}
+miniature.addEventListener('change', updateModelScale)
+updateModelScale()
+
 function openCamera(deviceId) {
   const video = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: 'environment' } }
   return navigator.mediaDevices.getUserMedia({ audio: false, video: { ...video, resizeMode: { ideal: 'none' } } })
